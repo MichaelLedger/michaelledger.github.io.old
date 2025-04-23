@@ -234,6 +234,41 @@ body.dark-theme .pagination li a:hover {
   color: white !important;
 }
 
+/* Fix for the pagination container itself */
+body.dark-theme .pagination,
+body.dark-theme #pagination.pagination,
+body.dark-theme #pagination-content .pagination {
+  background-color: var(--background-color) !important;
+}
+
+/* Fix for pagination elements when inside #pagination-content */
+body.dark-theme #pagination-content .pagination li {
+  background-color: var(--fh5co-post-bg) !important;
+}
+
+body.dark-theme #pagination-content .pagination li.active {
+  background-color: var(--link-color) !important;
+  color: white !important;
+}
+
+body.dark-theme #pagination-content .pagination .active {
+  background-color: var(--link-color) !important;
+  color: white !important;
+}
+
+body.dark-theme #pagination-content .pagination li a {
+  color: var(--text-color) !important;
+}
+
+body.dark-theme #pagination-content .pagination li.active a {
+  color: white !important;
+}
+
+body.dark-theme #pagination-content .pagination li a:hover {
+  background-color: var(--link-color) !important;
+  color: white !important;
+}
+
 /* Add styling for pagination in light mode for consistency */
 .pagination li {
   transition: background-color 0.3s ease !important;
@@ -276,32 +311,32 @@ body.dark-theme .editormd-preview-container blockquote {
 }
 
 body.dark-theme .editormd-preview-container table {
-  border-color: #444 !important;
+  /* border-color: #444 !important; */
 }
 
 body.dark-theme .editormd-preview-container table th {
   background-color: #333 !important;
-  border-color: #444 !important;
+  /* border-color: #444 !important; */
 }
 
 body.dark-theme .editormd-preview-container table td {
   background-color: var(--markdown-bg) !important;
-  border-color: #444 !important;
+  /* border-color: #444 !important; */
 }
 
 body.dark-theme .editormd-preview-container hr {
-  border-color: #444 !important;
+  /* border-color: #444 !important; */
 }
 
 /* Code Prettify Dark Theme */
 body.dark-theme .prettyprint {
   background-color: var(--code-bg) !important;
   color: var(--code-color) !important;
-  border-color: #444 !important;
+  /* border-color: #444 !important; */
 }
 
 body.dark-theme .prettyprint .linenums li {
-  border-color: #444 !important;
+  /* border-color: #444 !important; */
   color: #666 !important;
 }
 
@@ -336,7 +371,7 @@ body.dark-theme pre.prettyprinted,
 body.dark-theme .prettyprint.linenums {
   background-color: var(--code-bg) !important;
   color: var(--code-color) !important;
-  border-color: #444 !important;
+  /* border-color: #444 !important; */
 }
 
 body.dark-theme ol.linenums li {
@@ -523,7 +558,7 @@ body.dark-theme #page_end_html {
 
 /* Fix for markdown-view tables in dark mode */
 body.dark-theme #markdown-view table {
-  border-color: #444 !important;
+  /* border-color: #444 !important; */
   border-collapse: collapse !important;
 }
 
@@ -653,7 +688,7 @@ body.dark-theme #live2d-widget-close .close:hover {
 /* Ensure these styles work in both light and dark modes */
 body.dark-theme #post-title,
 body.dark-theme #post-date {
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important; */
 }
 
 /* Fix for featured headings that appear over images */

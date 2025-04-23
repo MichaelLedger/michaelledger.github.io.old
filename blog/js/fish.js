@@ -164,7 +164,7 @@ var RENDERER = {
 		}
 	},
 	render : function(){
-		requestAnimationFrame(this.render);
+		this.animationFrameId = requestAnimationFrame(this.render);
 		this.controlStatus();
 		this.context.clearRect(0, 0, this.width, this.height);
 		
@@ -187,6 +187,36 @@ var RENDERER = {
 		this.context.closePath();
 		this.context.fill();
 		this.context.restore();
+	},
+	// Clean up all event listeners and objects
+	destroy: function() {
+		this.clearTimer();
+		
+		// Disconnect mutation observer
+		if (this.observer) {
+			this.observer.disconnect();
+			this.observer = null;
+		}
+		
+		// Remove event listeners
+		this.$window.off('resize', this.watchWindowSize);
+		this.$container.off('mouseenter', this.startEpicenter);
+		this.$container.off('mousemove', this.moveEpicenter);
+		this.$container.off('click', this.reverseVertical);
+		
+		// Clear animation frame
+		if (this.animationFrameId) {
+			cancelAnimationFrame(this.animationFrameId);
+			this.animationFrameId = null;
+		}
+		
+		// Empty container
+		this.$container.empty();
+		
+		// Clear references
+		this.points = [];
+		this.fishes = [];
+		this.watchIds = [];
 	}
 };
 var SURFACE_POINT = function(renderer, x){
@@ -358,36 +388,88 @@ FISH.prototype = {
 	}
 };
 
+// A variable to track the current renderer instance
+let currentRenderer = null;
+// Track the global theme observer
+let globalThemeObserver = null;
+
+// Global cleanup function
+function cleanupFishAnimation() {
+	// Clean up renderer
+	if (currentRenderer) {
+		currentRenderer.destroy();
+		currentRenderer = null;
+	}
+	
+	// Clean up global observer
+	if (globalThemeObserver) {
+		globalThemeObserver.disconnect();
+		globalThemeObserver = null;
+	}
+	
+	// Clear any pending timeouts
+	if (window.fishReinitTimeout) {
+		clearTimeout(window.fishReinitTimeout);
+		window.fishReinitTimeout = null;
+	}
+}
+
 // Initialize when DOM is ready and reinitialize when theme changes
 function initFishContainer() {
-    if ($('#jsi-flying-fish-container').length > 0) {
-        // Clear previous container contents
-        $('#jsi-flying-fish-container').empty();
-        
-        // Initialize new renderer
-        RENDERER.init();
-    }
+	// Safety check - make sure the container exists
+	if (!$('#jsi-flying-fish-container').length) {
+		console.log('Fish container not found, skipping initialization');
+		return;
+	}
+	
+	try {
+		// Clean up any existing renderer
+		if (currentRenderer) {
+			currentRenderer.destroy();
+			currentRenderer = null;
+		}
+		
+		// Clear previous container contents
+		$('#jsi-flying-fish-container').empty();
+		
+		// Initialize new renderer
+		currentRenderer = Object.create(RENDERER);
+		currentRenderer.init();
+	} catch (error) {
+		console.error('Error initializing fish animation:', error);
+	}
 }
 
 $(function(){
-    // Initial setup
-    initFishContainer();
-    
-    // Watch for theme changes
-    const observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-            if (mutation.attributeName === 'class' && 
-                (document.body.classList.contains('dark-theme') || 
-                !document.body.classList.contains('dark-theme'))) {
-                
-                // Clear and reinitialize when theme changes
-                setTimeout(function() {
-                    initFishContainer();
-                }, 100);
-            }
-        });
-    });
-    
-    // Start observing the body element for class changes
-    observer.observe(document.body, { attributes: true });
+	// Initial setup
+	initFishContainer();
+	
+	// Watch for theme changes - use a single observer at this level
+	globalThemeObserver = new MutationObserver(function(mutations) {
+		let themeChanged = false;
+		
+		mutations.forEach(function(mutation) {
+			if (mutation.attributeName === 'class' && 
+				(document.body.classList.contains('dark-theme') || 
+				!document.body.classList.contains('dark-theme'))) {
+				themeChanged = true;
+			}
+		});
+		
+		// Only reinitialize once if theme changed
+		if (themeChanged) {
+			// Use setTimeout to avoid multiple consecutive reinitializations
+			clearTimeout(window.fishReinitTimeout);
+			window.fishReinitTimeout = setTimeout(function() {
+				console.log('Reinitializing fish animation due to theme change');
+				initFishContainer();
+			}, 100);
+		}
+	});
+	
+	// Start observing the body element for class changes
+	globalThemeObserver.observe(document.body, { attributes: true });
+	
+	// Clean up when page unloads
+	$(window).on('beforeunload', cleanupFishAnimation);
 });

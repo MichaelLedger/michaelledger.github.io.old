@@ -65,6 +65,9 @@
     
     // Update copy button colors
     updateCopyButtonColors(theme);
+    
+    // Handle pagination elements specifically for #pagination-content
+    handlePaginationElements(theme);
   }
   
   // Handle markdown view container specifically
@@ -107,6 +110,76 @@
           button.style.backgroundColor = '#FC5185';
         }
       });
+    }
+  }
+
+  // Handle pagination elements in #pagination-content
+  function handlePaginationElements(theme) {
+    // First handle the pagination container itself
+    const paginationContainer = document.getElementById('pagination');
+    const paginationContentDiv = document.getElementById('pagination-content');
+    
+    if (paginationContainer) {
+      if (theme === 'dark') {
+        paginationContainer.style.backgroundColor = '#1a1a1a';
+      } else {
+        paginationContainer.style.backgroundColor = '';
+      }
+    }
+    
+    // Also get any pagination containers
+    const paginationDivs = document.querySelectorAll('.pagination');
+    if (paginationDivs.length > 0) {
+      paginationDivs.forEach(div => {
+        if (theme === 'dark') {
+          div.style.backgroundColor = '#1a1a1a';
+        } else {
+          div.style.backgroundColor = '';
+        }
+      });
+    }
+    
+    // Handle individual pagination elements
+    const paginationContent = document.getElementById('pagination-content');
+    if (paginationContent) {
+      const paginationItems = paginationContent.querySelectorAll('.pagination li');
+      const paginationActive = paginationContent.querySelectorAll('.pagination .active, .pagination li.active');
+      
+      if (theme === 'dark') {
+        // Apply dark theme styles directly
+        paginationItems.forEach(item => {
+          item.style.backgroundColor = '#222';
+          item.style.color = '#c5c5c5';
+        });
+        
+        paginationActive.forEach(active => {
+          active.style.backgroundColor = '#FF6B9D';
+          active.style.color = 'white';
+          
+          // Also style any anchors inside active elements
+          const activeAnchors = active.querySelectorAll('a');
+          activeAnchors.forEach(a => {
+            a.style.color = 'white';
+          });
+        });
+      } else {
+        // Reset to default styles for light theme
+        paginationItems.forEach(item => {
+          item.style.backgroundColor = '';
+          item.style.color = '';
+        });
+        
+        paginationActive.forEach(active => {
+          active.style.backgroundColor = '';
+          active.style.color = '';
+          
+          // Reset anchor styles
+          const activeAnchors = active.querySelectorAll('a');
+          activeAnchors.forEach(a => {
+            a.style.color = '';
+          });
+        });
+      }
     }
   }
 

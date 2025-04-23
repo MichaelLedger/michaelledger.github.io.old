@@ -32,6 +32,9 @@
 	<!-- Theme style  -->
 	<link rel="stylesheet" href="css/style.css">
 
+	<!-- Theme Toggle style -->
+	<link rel="stylesheet" href="css/theme-toggle.css">
+
     <link rel="stylesheet" href="../plugins/pure_css_close_icon/css/style.css" media="screen" type="text/css" />
 
 	<!-- Modernizr JS -->
@@ -155,6 +158,9 @@
 	<script src="js/jquery.stellar.min.js"></script>
 	<!-- Main -->
 	<script src="js/main.js"></script>
+	
+	<!-- Theme Toggle -->
+	<script src="js/theme-toggle.js"></script>
 
 	<!-- bejson : Markdown convert Html -->
 	<script src="../public/static/bejson/convert/markdown.min.js"></script>
@@ -250,16 +256,6 @@
 		    autoScrollCover();
 
 		    autoPlayMusic();
-
-		    //获取组件高度
-		 //    var cover = document.getElementById("fh5co-aside");
-			// var offset = cover.offsetHeight;  //高度px
-			// console.log(offset)
-
-			//延时处理
-			// setTimeout(function(){
-				// window.scrollBy(0,0)
-			// }, 0);//毫秒
 
 		 // var $objTr = $("#page-title"); //找到要定位的地方 tr 
 		 // // $objTr.css("background-color","lightgray"); //设置要定位地方的css 
@@ -771,7 +767,7 @@
 
         function autoScrollCover() {
         	// console.log('autoScrollCover');
-        	// 获取的是包含url（“xxx.jpg”）形式的值
+        	// 获取的是包含url（"xxx.jpg"）形式的值
             var cover = document.getElementById('fh5co-aside').style.backgroundImage;
             //在iphoneX上的background-image的值是不包含双引号的：url(image.png)；而在其他手机上background-image的值是包含双引号的：url("image.png"),
             cover = cover.split('(')[1].split(')')[0];

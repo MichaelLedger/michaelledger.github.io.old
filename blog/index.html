@@ -30,6 +30,9 @@
 	<!-- Theme style  -->
 	<link rel="stylesheet" href="css/style.css">
 
+	<!-- Theme Toggle style -->
+	<link rel="stylesheet" href="css/theme-toggle.css">
+
 	<!-- CSS3 Loading style -->
 	<link rel="stylesheet" href="css/css3-shine-line-loading.css">
 
@@ -84,20 +87,19 @@
 	</div>
 
 	<div id="pagination-content">
-			<!-- pagination -->
-			<div>
-				<div id="pagination" class="pagination" style="margin: 0;"></div>
-			</div>
-
-			<footer id="blog-footer">
-				<div>
-					Copyright &copy; 2018-2025 MTX Software Technology Co.,Ltd. All rights reserved. Designed by <a href="index.html" target="_blank">MichaelLedger</a>.
-					<br/>
-					For personal study only, please do not reprint, not for any commercial use.</p>
-				</div>
-			</footer>
+		<!-- pagination -->
+		<div>
+			<div id="pagination" class="pagination" style="margin: 0;"></div>
 		</div>
-	
+
+		<footer id="blog-footer">
+			<div>
+				Copyright &copy; 2018-2025 MTX Software Technology Co.,Ltd. All rights reserved. Designed by <a href="index.html" target="_blank">MichaelLedger</a>.
+				<br/>
+				For personal study only, please do not reprint, not for any commercial use.</p>
+			</div>
+		</footer>
+	</div>
 
 	<div class="gototop js-top">
 		<a href="#" class="js-gotop"><i class="icon-arrow-up"></i></a>
@@ -116,7 +118,107 @@
 	<!-- Main -->
 	<script src="js/main.js"></script>
 
+	<!-- Theme Toggle -->
+	<script src="js/theme-toggle.js"></script>
+
 	<script type="text/javascript" src="../public/pagination/pagination.js"></script>
+
+	
+	<!-- Additional script to handle entry containers -->
+	<script>
+		// Handle dark theme for entry containers
+		document.addEventListener('DOMContentLoaded', function() {
+			// Create a MutationObserver to detect when the dark-theme class is added/removed
+			const observer = new MutationObserver(function(mutations) {
+				mutations.forEach(function(mutation) {
+					if (mutation.attributeName === 'class') {
+						const isDarkTheme = document.body.classList.contains('dark-theme');
+						
+						// Fixed fh5co-entry padding container issue
+						const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+						entryContainers.forEach(function(container) {
+							container.style.backgroundColor = isDarkTheme ? '#222' : '';
+							container.style.color = isDarkTheme ? '#c5c5c5' : '';
+							container.style.boxShadow = isDarkTheme ? '0 0 10px rgba(0, 0, 0, 0.2)' : '';
+						});
+						
+						// Update paragraphs inside entry containers
+						const entryParagraphs = document.querySelectorAll('.fh5co-entry.padding p');
+						entryParagraphs.forEach(function(paragraph) {
+							paragraph.style.color = isDarkTheme ? '#c5c5c5' : '';
+						});
+						
+						// Reinitialize mouse click effect
+						reinitializeMouseClickEffect();
+					}
+				});
+			});
+			
+			// Start observing the body element for class changes
+			observer.observe(document.body, { attributes: true });
+			
+			// Function to reinitialize mouse click effect
+			function reinitializeMouseClickEffect() {
+				// Remove any existing canvas elements
+				document.querySelectorAll('canvas').forEach(function(canvas) {
+					if (canvas.style.position === 'fixed' && canvas.style.pointerEvents === 'none') {
+						canvas.remove();
+					}
+				});
+				
+				// Reinitialize by loading the script again
+				const script = document.createElement('script');
+				script.src = 'js/mouse-click.js';
+				script.onload = function() {
+					console.log('Mouse click effect reinitialized');
+				};
+				document.body.appendChild(script);
+			}
+			
+			// Create another observer for dynamically loaded blog content
+			const contentObserver = new MutationObserver(function(mutations) {
+				mutations.forEach(function(mutation) {
+					if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+						const isDarkTheme = document.body.classList.contains('dark-theme');
+						if (isDarkTheme) {
+							// Apply dark theme to newly added content
+							const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+							entryContainers.forEach(function(container) {
+								container.style.backgroundColor = '#222';
+								container.style.color = '#c5c5c5';
+								container.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.2)';
+							});
+							
+							// Update paragraphs inside new entry containers
+							const entryParagraphs = document.querySelectorAll('.fh5co-entry.padding p');
+							entryParagraphs.forEach(function(paragraph) {
+								paragraph.style.color = '#c5c5c5';
+							});
+						}
+					}
+				});
+			});
+			
+			// Start observing the blog content container for new posts
+			const blogContent = document.getElementById('blog-content');
+			if (blogContent) {
+				contentObserver.observe(blogContent, { childList: true, subtree: true });
+			}
+			
+			// Apply styles immediately if page loads in dark mode
+			if (document.body.classList.contains('dark-theme')) {
+				const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+				entryContainers.forEach(function(container) {
+					container.style.backgroundColor = '#222';
+					container.style.color = '#c5c5c5';
+					container.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.2)';
+				});
+				
+				// Initialize mouse click effect in dark mode
+				reinitializeMouseClickEffect();
+			}
+		});
+	</script>
 
 	<script type="text/javascript">
 		var dataList = new Array();
@@ -208,6 +310,15 @@
 						}
 					});
 					fetchPageData("blog-content", curPage, pageSize);
+					
+					// Apply correct styling to pagination based on current theme
+					setTimeout(function() {
+						// Check if dark theme is active
+						if (document.body.classList.contains('dark-theme')) {
+							// Apply dark theme styles to pagination elements
+							applyDarkThemeToPagination();
+						}
+					}, 100);
                 },
                 complete: function(XHR, TS) {
                 	// console.log(status)
@@ -310,6 +421,104 @@
 				speed: 30,//粒子的动画速度
 			 }
 		});
+	});
+	</script>
+	
+	<script type="text/javascript">
+	function applyDarkThemeToPagination() {
+		// First style the pagination containers
+		var paginationContainers = document.querySelectorAll('#pagination-content .pagination, .pagination, #pagination');
+		if (paginationContainers.length > 0) {
+			paginationContainers.forEach(function(container) {
+				container.style.backgroundColor = '#1a1a1a';
+			});
+		}
+		
+		// Target both the pagination in #pagination-content and any other pagination containers
+		var paginationItems = document.querySelectorAll('#pagination-content .pagination li, .pagination li');
+		var paginationActive = document.querySelectorAll('#pagination-content .pagination .active, #pagination-content .pagination li.active, .pagination .active, .pagination li.active');
+		
+		// Apply dark theme styles to regular pagination items
+		if (paginationItems.length > 0) {
+			paginationItems.forEach(function(item) {
+				item.style.backgroundColor = '#222';
+				item.style.color = '#c5c5c5';
+				item.style.borderColor = '#444';
+			});
+		}
+		
+		// Apply dark theme styles to active pagination items 
+		if (paginationActive.length > 0) {
+			paginationActive.forEach(function(active) {
+				active.style.backgroundColor = '#FF6B9D';
+				active.style.color = 'white';
+				
+				// Style any anchors inside active elements
+				var activeAnchors = active.querySelectorAll('a');
+				if (activeAnchors.length > 0) {
+					activeAnchors.forEach(function(a) {
+						a.style.color = 'white';
+					});
+				}
+			});
+		}
+	}
+	
+	// Add an event listener for theme changes
+	document.addEventListener('DOMContentLoaded', function() {
+		// Create a MutationObserver to detect when the dark-theme class is added/removed from body
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				if (mutation.attributeName === 'class') {
+					var isDarkTheme = document.body.classList.contains('dark-theme');
+					if (isDarkTheme) {
+						applyDarkThemeToPagination();
+					} else {
+						// Reset pagination containers
+						var paginationContainers = document.querySelectorAll('#pagination-content .pagination, .pagination, #pagination');
+						if (paginationContainers.length > 0) {
+							paginationContainers.forEach(function(container) {
+								container.style.backgroundColor = '';
+							});
+						}
+						
+						// Reset pagination styles in light mode
+						var paginationItems = document.querySelectorAll('#pagination-content .pagination li, .pagination li');
+						var paginationActive = document.querySelectorAll('#pagination-content .pagination .active, #pagination-content .pagination li.active, .pagination .active, .pagination li.active');
+						
+						if (paginationItems.length > 0) {
+							paginationItems.forEach(function(item) {
+								item.style.backgroundColor = '';
+								item.style.color = '';
+								item.style.borderColor = '';
+							});
+						}
+						
+						if (paginationActive.length > 0) {
+							paginationActive.forEach(function(active) {
+								active.style.backgroundColor = '';
+								active.style.color = '';
+								
+								var activeAnchors = active.querySelectorAll('a');
+								if (activeAnchors.length > 0) {
+									activeAnchors.forEach(function(a) {
+										a.style.color = '';
+									});
+								}
+							});
+						}
+					}
+				}
+			});
+		});
+		
+		// Start observing the body element for class changes
+		observer.observe(document.body, { attributes: true });
+		
+		// Run once on page load to ensure correct initial state
+		if (document.body.classList.contains('dark-theme')) {
+			applyDarkThemeToPagination();
+		}
 	});
 	</script>
 
