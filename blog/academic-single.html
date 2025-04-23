@@ -668,6 +668,128 @@
         <div id="jsi-flying-fish-container"></div>
         <script src='js/fish.js'></script>
     </div>
+
+    <!-- Image Preview Functionality -->
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create overlay elements
+            const overlay = document.createElement('div');
+            overlay.className = 'image-preview-overlay';
+            overlay.style.display = 'none'; // Ensure it's hidden initially
+            overlay.style.opacity = '0'; // Set initial opacity to 0
+            overlay.style.visibility = 'hidden'; // Use visibility hidden as extra measure
+            
+            const container = document.createElement('div');
+            container.className = 'image-preview-container';
+            
+            const img = document.createElement('img');
+            img.className = 'image-preview-image';
+            
+            const closeBtn = document.createElement('div');
+            closeBtn.className = 'image-preview-close';
+            
+            // Build structure
+            container.appendChild(img);
+            container.appendChild(closeBtn);
+            overlay.appendChild(container);
+            document.body.appendChild(overlay);
+            
+            // Close function
+            function closePreview() {
+                overlay.classList.remove('active');
+                overlay.style.opacity = '0';
+                // Wait for transition to complete before hiding
+                setTimeout(function() {
+                    overlay.style.display = 'none';
+                    overlay.style.visibility = 'hidden';
+                    // Re-enable page scrolling
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+            
+            // Close on click outside or close button
+            closeBtn.addEventListener('click', closePreview);
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    closePreview();
+                }
+            });
+            
+            // Close on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && overlay.style.display === 'flex') {
+                    closePreview();
+                }
+            });
+            
+            // Function to initialize click events on images
+            function initializeImageClickEvents() {
+                // Find all images in markdown-view that aren't emojis
+                const markdownView = document.getElementById('markdown-view') || document.getElementById('english-content');
+                if (!markdownView) return;
+                
+                const images = markdownView.querySelectorAll('img:not(.emoji):not([alt^="emoji-"]):not([alt*=" emoji-"]):not([data-preview-initialized])');
+                
+                // Add click event to each image
+                images.forEach(function(image) {
+                    image.setAttribute('data-preview-initialized', 'true');
+                    image.addEventListener('click', function(e) {
+                        e.preventDefault(); // Prevent default click behavior
+                        
+                        // Get the source before showing the overlay
+                        const imgSrc = this.src;
+                        
+                        // Make sure image is set to loading state
+                        img.src = ''; // Clear previous image
+                        
+                        // Show loading state
+                        overlay.style.display = 'flex';
+                        overlay.style.visibility = 'visible';
+                        
+                        // Load the image
+                        img.onload = function() {
+                            // After image has loaded, make it visible with animation
+                            requestAnimationFrame(function() {
+                                overlay.classList.add('active');
+                                overlay.style.opacity = '1';
+                            });
+                            
+                            // Disable page scrolling
+                            document.body.style.overflow = 'hidden';
+                        };
+                        
+                        // Set the source after setting up the onload handler
+                        setTimeout(() => {
+                            img.src = imgSrc;
+                            
+                            // If image is already cached and loads instantly
+                            if (img.complete) {
+                                requestAnimationFrame(function() {
+                                    overlay.classList.add('active');
+                                    overlay.style.opacity = '1';
+                                });
+                                document.body.style.overflow = 'hidden';
+                            }
+                        }, 50); // Small delay to ensure overlay is visible first
+                    });
+                });
+            }
+            
+            // Initialize for existing images
+            // Wait a short time to ensure markup is fully loaded
+            setTimeout(initializeImageClickEvents, 500);
+            
+            // Add observer for dynamically added images
+            const observer = new MutationObserver(function(mutations) {
+                initializeImageClickEvents();
+            });
+            
+            const markdownView = document.getElementById('markdown-view') || document.getElementById('english-content');
+            if (markdownView) {
+                observer.observe(markdownView, { childList: true, subtree: true });
+            }
+        });
+    </script>
 	</body>
 </html>
 
