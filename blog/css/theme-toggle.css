@@ -1,0 +1,268 @@
+/* Theme Toggle Styles */
+:root {
+  --background-color: #fff;
+  --text-color: #828282;
+  --heading-color: #000;
+  --link-color: #FC5185;
+  --blockquote-bg: #f8f8f8;
+  --blockquote-border: #e2e8f0;
+  --blockquote-text: #475569;
+  --em-bg: #fffdf2;
+  --em-color: #5a4500;
+  --overlay-color: rgba(0, 0, 0, 0.7);
+  --fh5co-post-bg: #fff;
+  --theme-toggle-icon: "🌙";
+  --footer-bg: #fafafa;
+  --footer-color: #828282;
+  --navigation-bg: rgba(255, 255, 255, 0.9);
+  --code-bg: #f5f5f5;
+  --code-color: #333;
+  --input-bg: #fff;
+  --input-border: #e6e6e6;
+  --input-color: #333;
+  --markdown-bg: #fff;
+  --markdown-color: #333;
+  --editormd-preview-bg: #fff;
+}
+
+body.dark-theme {
+  --background-color: #1a1a1a;
+  --text-color: #c5c5c5;
+  --heading-color: #f0f0f0;
+  --link-color: #FF6B9D;
+  --blockquote-bg: #2d2d2d;
+  --blockquote-border: #4a4a4a;
+  --blockquote-text: #b0b0b0;
+  --em-bg: #2d2a1e;
+  --em-color: #f0d078;
+  --overlay-color: rgba(0, 0, 0, 0.9);
+  --fh5co-post-bg: #222;
+  --theme-toggle-icon: "☀️";
+  --footer-bg: #222;
+  --footer-color: #c5c5c5;
+  --navigation-bg: rgba(34, 34, 34, 0.95);
+  --code-bg: #2d2d2d;
+  --code-color: #f0f0f0;
+  --input-bg: #333;
+  --input-border: #555;
+  --input-color: #f0f0f0;
+  --markdown-bg: #222;
+  --markdown-color: #e0e0e0;
+  --editormd-preview-bg: #222;
+}
+
+/* Apply theme variables */
+body {
+  background-color: var(--background-color) !important;
+  color: var(--text-color) !important;
+  transition: all 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6, figure {
+  color: var(--heading-color) !important;
+}
+
+a {
+  color: var(--link-color) !important;
+}
+
+a:hover, a:active, a:focus {
+  color: var(--link-color) !important;
+}
+
+blockquote {
+  background: var(--blockquote-bg) !important;
+  border-left: 4px solid var(--blockquote-border) !important;
+  color: var(--blockquote-text) !important;
+}
+
+blockquote > p {
+  color: var(--blockquote-text) !important;
+}
+
+em {
+  background-color: var(--em-bg) !important;
+  color: var(--em-color) !important;
+}
+
+.offcanvas #page:after {
+  background: var(--overlay-color) !important;
+}
+
+#fh5co-main-content {
+  background-color: var(--background-color) !important;
+}
+
+.fh5co-post {
+  background: var(--fh5co-post-bg) !important;
+}
+
+footer {
+  background: var(--footer-bg) !important;
+  color: var(--footer-color) !important;
+}
+
+footer a {
+  color: var(--link-color) !important;
+}
+
+/* Code blocks */
+pre, code {
+  background-color: var(--code-bg) !important;
+  color: var(--code-color) !important;
+}
+
+/* Form elements */
+input, textarea, select {
+  background-color: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-color) !important;
+}
+
+/* Navigation elements */
+.fh5co-navigation .prev, .fh5co-navigation .next {
+  background-color: var(--navigation-bg) !important;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--link-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1002;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.theme-toggle:before {
+  content: var(--theme-toggle-icon);
+  font-size: 20px;
+}
+
+@media screen and (max-width: 768px) {
+  .theme-toggle {
+    top: 10px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+  }
+  
+  .theme-toggle:before {
+    font-size: 16px;
+  }
+}
+
+/* Additional dark mode styling for specific elements */
+body.dark-theme .fh5co-post .fh5co-entry > div {
+  background-color: var(--fh5co-post-bg) !important;
+}
+
+body.dark-theme #fh5co-aside .overlay {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+body.dark-theme .pagination .active {
+  background-color: var(--link-color) !important;
+}
+
+body.dark-theme .pagination a {
+  color: var(--text-color) !important;
+  background-color: var(--fh5co-post-bg) !important;
+}
+
+body.dark-theme .pagination a:hover {
+  background-color: var(--link-color) !important;
+  color: white !important;
+}
+
+/* Ensure smooth transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Markdown Editor Styling */
+#markdown-view {
+  background-color: var(--markdown-bg) !important;
+  color: var(--markdown-color) !important;
+}
+
+body.dark-theme .editormd-preview-container {
+  background-color: var(--editormd-preview-bg) !important;
+  color: var(--text-color) !important;
+}
+
+body.dark-theme .editormd-preview-container h1,
+body.dark-theme .editormd-preview-container h2,
+body.dark-theme .editormd-preview-container h3,
+body.dark-theme .editormd-preview-container h4,
+body.dark-theme .editormd-preview-container h5,
+body.dark-theme .editormd-preview-container h6 {
+  color: var(--heading-color) !important;
+}
+
+body.dark-theme .editormd-preview-container code {
+  background-color: var(--code-bg) !important;
+  color: var(--code-color) !important;
+}
+
+body.dark-theme .editormd-preview-container blockquote {
+  background-color: var(--blockquote-bg) !important;
+  border-left-color: var(--blockquote-border) !important;
+  color: var(--blockquote-text) !important;
+}
+
+body.dark-theme .editormd-preview-container table {
+  border-color: #444 !important;
+}
+
+body.dark-theme .editormd-preview-container table th {
+  background-color: #333 !important;
+  border-color: #444 !important;
+}
+
+body.dark-theme .editormd-preview-container table td {
+  background-color: var(--markdown-bg) !important;
+  border-color: #444 !important;
+}
+
+body.dark-theme .editormd-preview-container hr {
+  border-color: #444 !important;
+}
+
+/* Code Prettify Dark Theme */
+body.dark-theme .prettyprint {
+  background-color: var(--code-bg) !important;
+  color: var(--code-color) !important;
+  border-color: #444 !important;
+}
+
+body.dark-theme .prettyprint .linenums li {
+  border-color: #444 !important;
+  color: #666 !important;
+}
+
+body.dark-theme .prettyprint .com { color: #999 !important; } /* comment */
+body.dark-theme .prettyprint .kwd { color: #8ac6f2 !important; } /* keyword */
+body.dark-theme .prettyprint .typ { color: #f0dfaf !important; } /* type */
+body.dark-theme .prettyprint .lit { color: #dfaf8f !important; } /* literal */
+body.dark-theme .prettyprint .pun { color: #c5c5c5 !important; } /* punctuation */
+body.dark-theme .prettyprint .pln { color: #e0e0e0 !important; } /* plaintext */
+body.dark-theme .prettyprint .tag { color: #8ac6f2 !important; } /* html/xml tag */
+body.dark-theme .prettyprint .atn { color: #f0dfaf !important; } /* attribute name */
+body.dark-theme .prettyprint .atv { color: #dfaf8f !important; } /* attribute value */
+body.dark-theme .prettyprint .dec { color: #dfaf8f !important; } /* decimal */
+body.dark-theme .prettyprint .var { color: #dfaf8f !important; } /* variable */
+body.dark-theme .prettyprint .fun { color: #8ac6f2 !important; } /* function */ 
