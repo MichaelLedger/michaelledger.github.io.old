@@ -159,6 +159,52 @@
 	<!-- Theme Toggle -->
 	<script src="js/theme-toggle.js"></script>
 
+	<!-- Additional script to handle editormd theme updating -->
+	<script>
+		// Listen for theme changes and update editormd containers
+		document.addEventListener('DOMContentLoaded', function() {
+			// Create a MutationObserver to detect when the dark-theme class is added/removed
+			const observer = new MutationObserver(function(mutations) {
+				mutations.forEach(function(mutation) {
+					if (mutation.attributeName === 'class') {
+						const isDarkTheme = document.body.classList.contains('dark-theme');
+						
+						// Force update on markdown containers
+						const markdownView = document.getElementById('markdown-view');
+						if (markdownView) {
+							markdownView.style.backgroundColor = isDarkTheme ? '#222' : '';
+							markdownView.style.color = isDarkTheme ? '#e0e0e0' : '';
+							
+							// Update editor preview container
+							const previewContainer = document.querySelector('.editormd-preview-container');
+							if (previewContainer) {
+								previewContainer.style.backgroundColor = isDarkTheme ? '#222' : '';
+								previewContainer.style.color = isDarkTheme ? '#e0e0e0' : '';
+							}
+							
+							// Update code blocks
+							const codeBlocks = document.querySelectorAll('pre.prettyprint');
+							codeBlocks.forEach(function(block) {
+								block.style.backgroundColor = isDarkTheme ? '#2d2d2d' : '';
+								block.style.color = isDarkTheme ? '#f0f0f0' : '';
+								block.style.borderColor = isDarkTheme ? '#444' : '';
+							});
+							
+							// Update copy buttons
+							const copyButtons = document.querySelectorAll('.copy-button');
+							copyButtons.forEach(function(button) {
+								button.style.backgroundColor = isDarkTheme ? '#FF6B9D' : '#FC5185';
+							});
+						}
+					}
+				});
+			});
+			
+			// Start observing the body element for class changes
+			observer.observe(document.body, { attributes: true });
+		});
+	</script>
+
 	<!-- bejson : Markdown convert Html -->
 	<!-- <script src="../public/static/bejson/convert/markdown.min.js"></script> -->
 	<!-- <script src="../public/static/bejson/convert/to-markdown.js"></script> -->

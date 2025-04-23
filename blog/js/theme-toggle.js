@@ -57,11 +57,57 @@
   
   // Update UI elements based on theme (e.g., images that might need different versions)
   function updateUIForTheme(theme) {
-    // You could switch image sources for elements that need different versions in dark/light modes
-    // Example: document.getElementById('logo').src = theme === 'dark' ? 'dark-logo.png' : 'light-logo.png';
-    
     // Add a data attribute to the html element for potential CSS targeting
     document.documentElement.setAttribute('data-theme', theme);
+    
+    // Handle specific elements that might need direct manipulation
+    handleMarkdownView(theme);
+    
+    // Update copy button colors
+    updateCopyButtonColors(theme);
+  }
+  
+  // Handle markdown view container specifically
+  function handleMarkdownView(theme) {
+    // Check if the markdown view exists
+    const markdownView = document.getElementById('markdown-view');
+    if (markdownView) {
+      if (theme === 'dark') {
+        markdownView.style.backgroundColor = '#222';
+        markdownView.style.color = '#e0e0e0';
+        
+        // Force background color on the preview container
+        const previewContainer = document.querySelector('.editormd-preview-container');
+        if (previewContainer) {
+          previewContainer.style.backgroundColor = '#222';
+          previewContainer.style.color = '#e0e0e0';
+        }
+      } else {
+        markdownView.style.backgroundColor = '';
+        markdownView.style.color = '';
+        
+        // Reset preview container
+        const previewContainer = document.querySelector('.editormd-preview-container');
+        if (previewContainer) {
+          previewContainer.style.backgroundColor = '';
+          previewContainer.style.color = '';
+        }
+      }
+    }
+  }
+  
+  // Update copy button colors based on theme
+  function updateCopyButtonColors(theme) {
+    const copyButtons = document.querySelectorAll('.copy-button');
+    if (copyButtons.length > 0) {
+      copyButtons.forEach(button => {
+        if (theme === 'dark') {
+          button.style.backgroundColor = '#FF6B9D';
+        } else {
+          button.style.backgroundColor = '#FC5185';
+        }
+      });
+    }
   }
 
   // Toggle the theme with a visual effect
@@ -153,5 +199,22 @@
         applyTheme(e.matches ? 'dark' : 'light', true);
       }
     });
+    
+    // Apply theme when markdown content is loaded or changes
+    // For dynamic content loading
+    const observer = new MutationObserver(mutations => {
+      mutations.forEach(mutation => {
+        if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+          handleMarkdownView(document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+          updateCopyButtonColors(document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+        }
+      });
+    });
+    
+    // Start observing the target node for configured mutations
+    const targetNode = document.getElementById('english-content');
+    if (targetNode) {
+      observer.observe(targetNode, { childList: true, subtree: true });
+    }
   });
 })(); 

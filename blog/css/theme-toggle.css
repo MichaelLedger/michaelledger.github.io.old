@@ -265,4 +265,49 @@ body.dark-theme .prettyprint .atn { color: #f0dfaf !important; } /* attribute na
 body.dark-theme .prettyprint .atv { color: #dfaf8f !important; } /* attribute value */
 body.dark-theme .prettyprint .dec { color: #dfaf8f !important; } /* decimal */
 body.dark-theme .prettyprint .var { color: #dfaf8f !important; } /* variable */
-body.dark-theme .prettyprint .fun { color: #8ac6f2 !important; } /* function */ 
+body.dark-theme .prettyprint .fun { color: #8ac6f2 !important; } /* function */
+
+/* Additional styling for markdown content */
+body.dark-theme #markdown-view {
+  background-color: var(--markdown-bg) !important;
+  color: var(--markdown-color) !important;
+}
+
+body.dark-theme .editormd-preview-container,
+body.dark-theme .markdown-body {
+  background-color: var(--markdown-bg) !important;
+  color: var(--markdown-color) !important;
+}
+
+/* Make sure code blocks in markdown are properly styled */
+body.dark-theme pre.prettyprint,
+body.dark-theme pre.prettyprinted,
+body.dark-theme .prettyprint.linenums {
+  background-color: var(--code-bg) !important;
+  color: var(--code-color) !important;
+  border-color: #444 !important;
+}
+
+body.dark-theme ol.linenums li {
+  color: #666 !important;
+}
+
+body.dark-theme .prettyprint ol.linenums {
+  background-color: var(--code-bg) !important;
+}
+
+/* Ensure consistent styling for inline code in markdown */
+body.dark-theme .editormd-preview-container code,
+body.dark-theme .markdown-body code {
+  background-color: var(--code-bg) !important;
+  color: var(--code-color) !important;
+  border: 1px solid #444 !important;
+}
+
+/* Images in dark mode */
+body.dark-theme .editormd-preview-container img,
+body.dark-theme .markdown-body img {
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 2px;
+} 
