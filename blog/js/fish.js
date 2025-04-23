@@ -42,6 +42,7 @@ var RENDERER = {
 		this.moveEpicenter = this.moveEpicenter.bind(this);
 		this.reverseVertical = this.reverseVertical.bind(this);
 		this.render = this.render.bind(this);
+		this.watchThemeChange = this.watchThemeChange.bind(this);
 	},
 	setup : function(){
 		this.points.length = 0;
@@ -85,6 +86,30 @@ var RENDERER = {
 		this.$container.on('mouseenter', this.startEpicenter);
 		this.$container.on('mousemove', this.moveEpicenter);
 		this.$container.on('click', this.reverseVertical);
+		
+		// Watch for theme changes
+		this.observeThemeChanges();
+	},
+	// Add observer for theme changes
+	observeThemeChanges : function(){
+		var self = this;
+		this.observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				if (mutation.attributeName === 'class' && 
+					(document.body.classList.contains('dark-theme') || 
+					!document.body.classList.contains('dark-theme'))) {
+					// Redraw when theme changes
+					self.render();
+				}
+			});
+		});
+		
+		// Start observing the body element for class changes
+		this.observer.observe(document.body, { attributes: true });
+	},
+	watchThemeChange : function(){
+		this.isDarkTheme = document.body.classList.contains('dark-theme');
+		this.render();
 	},
 	getAxis : function(event){
 		var offset = this.$container.offset();
@@ -142,7 +167,10 @@ var RENDERER = {
 		requestAnimationFrame(this.render);
 		this.controlStatus();
 		this.context.clearRect(0, 0, this.width, this.height);
-		this.context.fillStyle = 'hsl(0, 0%, 95%)';
+		
+		// Set color based on theme
+		var isDarkTheme = document.body.classList.contains('dark-theme');
+		this.context.fillStyle = isDarkTheme ? 'hsl(0, 0%, 25%)' : 'hsl(0, 0%, 95%)';
 		
 		for(var i = 0, count = this.fishes.length; i < count; i++){
 			this.fishes[i].render(this.context);
@@ -329,6 +357,37 @@ FISH.prototype = {
 		this.controlStatus(context);
 	}
 };
+
+// Initialize when DOM is ready and reinitialize when theme changes
+function initFishContainer() {
+    if ($('#jsi-flying-fish-container').length > 0) {
+        // Clear previous container contents
+        $('#jsi-flying-fish-container').empty();
+        
+        // Initialize new renderer
+        RENDERER.init();
+    }
+}
+
 $(function(){
-	RENDERER.init();
+    // Initial setup
+    initFishContainer();
+    
+    // Watch for theme changes
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'class' && 
+                (document.body.classList.contains('dark-theme') || 
+                !document.body.classList.contains('dark-theme'))) {
+                
+                // Clear and reinitialize when theme changes
+                setTimeout(function() {
+                    initFishContainer();
+                }, 100);
+            }
+        });
+    });
+    
+    // Start observing the body element for class changes
+    observer.observe(document.body, { attributes: true });
 });

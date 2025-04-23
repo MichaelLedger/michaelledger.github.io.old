@@ -145,12 +145,33 @@
 						entryParagraphs.forEach(function(paragraph) {
 							paragraph.style.color = isDarkTheme ? '#c5c5c5' : '';
 						});
+						
+						// Reinitialize mouse click effect
+						reinitializeMouseClickEffect();
 					}
 				});
 			});
 			
 			// Start observing the body element for class changes
 			observer.observe(document.body, { attributes: true });
+			
+			// Function to reinitialize mouse click effect
+			function reinitializeMouseClickEffect() {
+				// Remove any existing canvas elements
+				document.querySelectorAll('canvas').forEach(function(canvas) {
+					if (canvas.style.position === 'fixed' && canvas.style.pointerEvents === 'none') {
+						canvas.remove();
+					}
+				});
+				
+				// Reinitialize by loading the script again
+				const script = document.createElement('script');
+				script.src = 'js/mouse-click.js';
+				script.onload = function() {
+					console.log('Mouse click effect reinitialized');
+				};
+				document.body.appendChild(script);
+			}
 			
 			// Create another observer for dynamically loaded blog content
 			const contentObserver = new MutationObserver(function(mutations) {
@@ -190,6 +211,9 @@
 					container.style.color = '#c5c5c5';
 					container.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.2)';
 				});
+				
+				// Initialize mouse click effect in dark mode
+				reinitializeMouseClickEffect();
 			}
 		});
 	</script>

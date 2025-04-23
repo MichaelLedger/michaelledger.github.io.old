@@ -40,8 +40,18 @@ class Boom {
   }
 
   randomColor() {
-    const range = ['8', '9', 'A', 'B', 'C', 'D', 'E', 'F']
-    return '#' + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range)
+    // Check if dark mode is active
+    const isDarkMode = document.body.classList.contains('dark-theme');
+    
+    if (isDarkMode) {
+      // Brighter colors for dark mode
+      const range = ['A', 'B', 'C', 'D', 'E', 'F'];
+      return '#' + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range);
+    } else {
+      // Original colors for light mode
+      const range = ['8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
+      return '#' + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range) + this.randomArray(range);
+    }
   }
 
   randomRange(start, end) {
@@ -126,6 +136,27 @@ class CursorSpecialEffects {
 
     window.addEventListener('mousedown', this.handleMouseDown.bind(this))
     window.addEventListener('pagehide', this.handlePageHide.bind(this))
+    
+    // Listen for theme changes
+    this.observeThemeChanges()
+  }
+  
+  // Add a method to observe theme changes and update canvas if needed
+  observeThemeChanges() {
+    const observer = new MutationObserver(mutations => {
+      mutations.forEach(mutation => {
+        if (mutation.attributeName === 'class' && 
+            (mutation.target.classList.contains('dark-theme') || 
+             !mutation.target.classList.contains('dark-theme'))) {
+          // Theme has changed, clear any existing effects
+          this.computerContext.clearRect(0, 0, this.globalWidth, this.globalHeight)
+          this.renderContext.clearRect(0, 0, this.globalWidth, this.globalHeight)
+        }
+      });
+    });
+    
+    // Start observing the body element for class changes
+    observer.observe(document.body, { attributes: true });
   }
 
   run() {
@@ -150,5 +181,14 @@ class CursorSpecialEffects {
   }
 }
 
-const cursorSpecialEffects = new CursorSpecialEffects()
-cursorSpecialEffects.init()
+// Wait for DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+  const cursorSpecialEffects = new CursorSpecialEffects()
+  cursorSpecialEffects.init()
+})
+
+// If the document is already loaded, initialize immediately
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  const cursorSpecialEffects = new CursorSpecialEffects()
+  cursorSpecialEffects.init()
+}
