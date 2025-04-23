@@ -837,4 +837,27 @@ body.dark-theme .display-t span,
 body.dark-theme .display-t h2 {
   color: white !important;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Reduce brightness of light bulb icon in dark mode */
+body.dark-theme em::before {
+  opacity: 0.7 !important; /* Slightly reduce the default opacity */
+  content: "💡" !important; /* Keep the bulb emoji but we'll modify its color */
+  filter: hue-rotate(180deg) brightness(0.9) saturate(0.8) !important; /* Adjust color to a softer, cooler tone */
+}
+
+/* Override the shine animation in dark mode */
+@keyframes darkModeShine {
+  0% {
+    text-shadow: 0 0 0 transparent;
+    opacity: 0.6;
+  }
+  100% {
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.5), 0 0 10px rgba(255, 204, 0, 0.3);
+    opacity: 0.8;
+  }
+}
+
+body.dark-theme em::before {
+  animation: darkModeShine 1s infinite alternate !important;
 } 
