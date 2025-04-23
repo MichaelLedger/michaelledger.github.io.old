@@ -195,6 +195,27 @@
 							copyButtons.forEach(function(button) {
 								button.style.backgroundColor = isDarkTheme ? '#FF6B9D' : '#FC5185';
 							});
+							
+							// Fixed fh5co-entry padding container issue
+							const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+							entryContainers.forEach(function(container) {
+								container.style.backgroundColor = isDarkTheme ? '#222' : '';
+								container.style.color = isDarkTheme ? '#c5c5c5' : '';
+								container.style.boxShadow = isDarkTheme ? '0 0 10px rgba(0, 0, 0, 0.2)' : '';
+							});
+							
+							// Update paragraphs inside entry containers
+							const entryParagraphs = document.querySelectorAll('.fh5co-entry.padding p');
+							entryParagraphs.forEach(function(paragraph) {
+								paragraph.style.color = isDarkTheme ? '#c5c5c5' : '';
+							});
+							
+							// Handle post-content container
+							const postContent = document.querySelector('.post-content');
+							if (postContent) {
+								postContent.style.backgroundColor = isDarkTheme ? '#222' : '';
+								postContent.style.color = isDarkTheme ? '#c5c5c5' : '';
+							}
 						}
 					}
 				});
@@ -202,6 +223,22 @@
 			
 			// Start observing the body element for class changes
 			observer.observe(document.body, { attributes: true });
+			
+			// Apply styles immediately if page loads in dark mode
+			if (document.body.classList.contains('dark-theme')) {
+				const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+				entryContainers.forEach(function(container) {
+					container.style.backgroundColor = '#222';
+					container.style.color = '#c5c5c5';
+					container.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.2)';
+				});
+				
+				const postContent = document.querySelector('.post-content');
+				if (postContent) {
+					postContent.style.backgroundColor = '#222';
+					postContent.style.color = '#c5c5c5';
+				}
+			}
 		});
 	</script>
 

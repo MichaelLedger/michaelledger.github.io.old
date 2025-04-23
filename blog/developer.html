@@ -122,6 +122,78 @@
 	<!-- Theme Toggle -->
 	<script src="js/theme-toggle.js"></script>
 
+	<!-- Additional script to handle entry containers -->
+	<script>
+		// Handle dark theme for entry containers
+		document.addEventListener('DOMContentLoaded', function() {
+			// Create a MutationObserver to detect when the dark-theme class is added/removed
+			const observer = new MutationObserver(function(mutations) {
+				mutations.forEach(function(mutation) {
+					if (mutation.attributeName === 'class') {
+						const isDarkTheme = document.body.classList.contains('dark-theme');
+						
+						// Fixed fh5co-entry padding container issue
+						const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+						entryContainers.forEach(function(container) {
+							container.style.backgroundColor = isDarkTheme ? '#222' : '';
+							container.style.color = isDarkTheme ? '#c5c5c5' : '';
+							container.style.boxShadow = isDarkTheme ? '0 0 10px rgba(0, 0, 0, 0.2)' : '';
+						});
+						
+						// Update paragraphs inside entry containers
+						const entryParagraphs = document.querySelectorAll('.fh5co-entry.padding p');
+						entryParagraphs.forEach(function(paragraph) {
+							paragraph.style.color = isDarkTheme ? '#c5c5c5' : '';
+						});
+					}
+				});
+			});
+			
+			// Start observing the body element for class changes
+			observer.observe(document.body, { attributes: true });
+			
+			// Create another observer for dynamically loaded blog content
+			const contentObserver = new MutationObserver(function(mutations) {
+				mutations.forEach(function(mutation) {
+					if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+						const isDarkTheme = document.body.classList.contains('dark-theme');
+						if (isDarkTheme) {
+							// Apply dark theme to newly added content
+							const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+							entryContainers.forEach(function(container) {
+								container.style.backgroundColor = '#222';
+								container.style.color = '#c5c5c5';
+								container.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.2)';
+							});
+							
+							// Update paragraphs inside new entry containers
+							const entryParagraphs = document.querySelectorAll('.fh5co-entry.padding p');
+							entryParagraphs.forEach(function(paragraph) {
+								paragraph.style.color = '#c5c5c5';
+							});
+						}
+					}
+				});
+			});
+			
+			// Start observing the blog content container for new posts
+			const blogContent = document.getElementById('blog-content');
+			if (blogContent) {
+				contentObserver.observe(blogContent, { childList: true, subtree: true });
+			}
+			
+			// Apply styles immediately if page loads in dark mode
+			if (document.body.classList.contains('dark-theme')) {
+				const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+				entryContainers.forEach(function(container) {
+					container.style.backgroundColor = '#222';
+					container.style.color = '#c5c5c5';
+					container.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.2)';
+				});
+			}
+		});
+	</script>
+
 	<script type="text/javascript" src="../public/pagination/pagination.js"></script>
 
 	<script type="text/javascript">
@@ -214,6 +286,21 @@
 			// document.getElementById(divIdentifier).innerHTML = content;
 
 			$("#" + divIdentifier).html(content);// 使用jQuery
+			
+			// Apply dark theme styling if needed
+			if (document.body.classList.contains('dark-theme')) {
+				const entryContainers = document.querySelectorAll('.fh5co-entry.padding');
+				entryContainers.forEach(function(container) {
+					container.style.backgroundColor = '#222';
+					container.style.color = '#c5c5c5';
+					container.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.2)';
+				});
+				
+				const entryParagraphs = document.querySelectorAll('.fh5co-entry.padding p');
+				entryParagraphs.forEach(function(paragraph) {
+					paragraph.style.color = '#c5c5c5';
+				});
+			}
 		}
 	</script>
 

@@ -23,6 +23,8 @@
   --markdown-bg: #fff;
   --markdown-color: #333;
   --editormd-preview-bg: #fff;
+  --fh5co-entry-bg: #fff;
+  --fh5co-entry-color: #828282;
 }
 
 body.dark-theme {
@@ -49,6 +51,8 @@ body.dark-theme {
   --markdown-bg: #222;
   --markdown-color: #e0e0e0;
   --editormd-preview-bg: #222;
+  --fh5co-entry-bg: #222;
+  --fh5co-entry-color: #c5c5c5;
 }
 
 /* Apply theme variables */
@@ -310,4 +314,27 @@ body.dark-theme .markdown-body img {
   background-color: #fff;
   border-radius: 4px;
   padding: 2px;
+}
+
+/* Fix for fh5co-entry padding container */
+.fh5co-entry.padding {
+  background-color: var(--fh5co-entry-bg) !important;
+  color: var(--fh5co-entry-color) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .fh5co-entry.padding {
+  background-color: var(--fh5co-entry-bg) !important;
+  color: var(--fh5co-entry-color) !important;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.dark-theme .fh5co-entry.padding p {
+  color: var(--text-color) !important;
+}
+
+/* Fix for any other white background elements in the post content */
+body.dark-theme .post-content {
+  background-color: var(--fh5co-entry-bg) !important;
+  color: var(--fh5co-entry-color) !important;
 } 
