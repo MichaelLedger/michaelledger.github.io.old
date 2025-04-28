@@ -359,6 +359,37 @@ index 216842a7bb..9b90d3d12b 100644
      }
 ```
 
+## `swift package show-dependencies`
+
+```
+% swift package show-dependencies
+Fetching https://github.com/google/gtm-session-fetcher.git from cache
+Fetching https://github.com/microsoft/clarity-apps.git from cache
+Fetching https://github.com/ReactiveX/RxSwift.git from cache
+...
+Fetched https://clarityappsresourcesv2.blob.core.windows.net/ios-public/Clarity-3.0.2.xcframework.zip from cache (0.31s)
+.
+├── common_ios_prt_base_kit<https://github.com/xxx/common_ios_prt_base_kit.git@1.1.0>
+│   ├── swiftybeaver<https://github.com/SwiftyBeaver/SwiftyBeaver.git@2.1.1>
+│   ├── googleutilities<https://github.com/google/GoogleUtilities.git@8.0.2>
+│   ├── clarity-apps<https://github.com/microsoft/clarity-apps.git@3.0.2>
+│   ├── alamofire<https://github.com/Alamofire/Alamofire.git@5.10.2>
+│   ├── rxswift<https://github.com/ReactiveX/RxSwift.git@6.8.0>
+│   └── mirrorsdk<https://github.com/xxx/MirrorSDK.git@1.0.1>
+│       ├── appauth-ios<https://github.com/openid/AppAuth-iOS.git@1.7.6>
+│       ├── gtmappauth<https://github.com/google/GTMAppAuth.git@2.0.0>
+│       │   ├── gtm-session-fetcher<https://github.com/google/gtm-session-fetcher.git@3.5.0>
+│       │   └── appauth-ios<https://github.com/openid/AppAuth-iOS.git@1.7.6>
+│       └── gtm-session-fetcher<https://github.com/google/gtm-session-fetcher.git@3.5.0>
+├── rxswift<https://github.com/ReactiveX/RxSwift.git@6.8.0>
+├── snapkit<https://github.com/SnapKit/SnapKit.git@5.7.1>
+├── sdwebimage<https://github.com/SDWebImage/SDWebImage.git@5.20.0>
+└── moya<https://github.com/Moya/Moya.git@15.0.3>
+    ├── alamofire<https://github.com/Alamofire/Alamofire.git@5.10.2>
+    ├── reactiveswift<https://github.com/ReactiveCocoa/ReactiveSwift.git@6.7.0>
+    └── rxswift<https://github.com/ReactiveX/RxSwift.git@6.8.0>
+```
+
 ## [Using a post_install script to add SPM reps to cocoa pods targets to resolve no such module issues](https://github.com/CocoaPods/CocoaPods/issues/10049#issuecomment-819480131)
 ```
   post_integrate do |installer|
@@ -1467,6 +1498,41 @@ Set `SKIP_SPM_RESOLUTION` to `true` & invoke `xcodebuild -resolvePackageDependen
 *If frameworks corrupted or missing, delete the `SPMSourcePackages` folder and re-run the command.*
 
 `rm -rf SPMSourcePackages/`
+
+*The path in `SPMSourcePackages/workspace-state.json` needs to be modified accordingly.*
+
+```
+Jenkins console log:
+[EnvInject] - Loading node environment variables.
+Building in workspace /Users/macmini/.jenkins/workspace/XX_7.54
+...
+INFO [2025-04-28 10:56:31.92]: [36m$ set -o pipefail && xcodebuild -scheme fpus -project XXX.xcodeproj -clonedSourcePackagesDirPath SPMSourcePackages -disableAutomaticPackageResolution -destination 'generic/platform=iOS' -archivePath /Users/macmini/Library/Developer/Xcode/Archives/2025-04-28/XXX\ 2025-04-28\ 10.56.31.xcarchive archive | tee /Users/macmini/Library/Logs/gym/XXXX\xxx.log | xcpretty[0m
+INFO [2025-04-28 10:56:52.94]: ▸ [35m[31m❌  error: There is no XCFramework found at '/Users/macmini/.jenkins/workspace/xx_7.53/xxx/SPMSourcePackages/artifacts/googleappmeasurement/GoogleAppMeasurement/GoogleAppMeasurement.xcframework'. (in target 'GoogleAppMeasurementWithoutAdIdSupport' from project 'GoogleAppMeasurement')[0m
+```
+
+```
+http://10.4.x.x:8080/view/iOS/job/XX_7.53/ws/xxx/SPMSourcePackages/workspace-state.json
+
+{
+  "object" : {
+    "artifacts" : [
+      {
+        "kind" : "xcframework",
+        "packageRef" : {
+          "identity" : "abseil-cpp-binary",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/google/abseil-cpp-binary.git",
+          "name" : "abseil-cpp-binary"
+        },
+        "path" : "/Volumes/ExDisk/Jenkins-workspace/XX_7.53/xxx/SPMSourcePackages/artifacts/abseil-cpp-binary/absl/absl.xcframework",
+        "source" : {
+          "checksum" : "72d4a03d002a063c6c99e04d9c0310ca830dfb9f39deb9a74ba689d6c1d89ac9",
+          "type" : "remote",
+          "url" : "https://dl.google.com/firebase/ios/bin/abseil/1.2024072200.0/rc0/absl.zip"
+        },
+        "targetName" : "absl"
+      },
+```
 
 ```
 // Build Environment > Inject environment variables to the build process > Properties Content
