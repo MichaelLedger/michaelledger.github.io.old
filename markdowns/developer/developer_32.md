@@ -193,7 +193,7 @@ For Claude Desktop, you can use the same configuration as for Cursor, but you ne
 
 And here is the result:
 
-![mcp-claude-result](../image/developer/mcp-claude-result.png)
+![mcp-claude-result](https://github.com/MichaelLedger/MichaelLedger.github.io/blob/media/image/developer/mcp-claude-result.png?raw=true)
 
 Make sure to restart `Claude Desktop` after adding the server.
 

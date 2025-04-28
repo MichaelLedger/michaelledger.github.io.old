@@ -3,6 +3,7 @@
 <!-- &rsquo;全局替换为' -->
 <!-- <br/>换行符全局替换为\n -->
 <!-- &全局替换为&amp; -->
+<!-- @全局替换为%40 -->
 <blogs>
     <blog location="markdown_tools.html">
         <id>1</id>
@@ -286,5 +287,13 @@
         <description>
         </description>
         <cover>../image/wallpaper/coding_2.jpg</cover>
+    </blog>
+    <blog location="developer-single.html">
+        <id>33</id>
+        <date>Apr 28, 2025</date>
+        <title>Storing images and audios on GitHub</title>
+        <description>
+        </description>
+        <cover>../image/wallpaper/coding_11.jpg</cover>
     </blog>
 </blogs>
