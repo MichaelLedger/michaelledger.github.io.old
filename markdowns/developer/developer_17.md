@@ -145,7 +145,7 @@ LLVM是编译器工具链技术的一个集合，包括：
 
 链接器lld：将每个Mach-O文件合并成一个，将符号绑定到地址上。lld即LLVM的内置链接器。
 
-![编译器架构](../image/developer/llvm_architecture.png)
+![编译器架构](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/llvm_architecture.png)
 
 **M1芯片介绍**
 
@@ -198,7 +198,7 @@ clang只是LLVM的一种编译器前端而已，支持C/C++/OC。
 C/C++/OC --- clang  --- 优化器 --- 后端 --- Machine Code
 Swift    --- Swiftc --- 优化器 --- 后端 --- Machine Code
 ```
-![OC->MachO](../image/developer/compile_oc_to_mach_o.png)
+![OC->MachO](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/compile_oc_to_mach_o.png)
 
 1、编译阶段
 

@@ -201,15 +201,15 @@ In the following window I gave the new Swift Package a name — “XXXPackage”
 
 Then I clicked on “Create” . If I had forgotten to put the package under source control, I could have done it afterwards by choosing “Source Control” from the menu bar and “New Git Repositories”, Then ”New XXXPakage Remote...”.
 
-![](../image/developer/spm-1.png)
+![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/spm-1.png)
 
 Add github account with Personal Access Token (must have these scopes set: admin:public_key, write:discussion, repo, user)
 
 [Create a Token on Github](https://github.com/settings/tokens/new)
 
-![](../image/developer/github-access-token.png)
+![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/github-access-token.png)
 
-![](../image/developer/add_github_account.png)
+![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/add_github_account.png)
 
 You can choose to make the new remote repository public or private.
 

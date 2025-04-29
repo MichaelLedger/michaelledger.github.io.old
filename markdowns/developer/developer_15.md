@@ -54,5 +54,5 @@ Error Messages:
 ERROR ITMS-90717: "Invalid App Store Icon. The App Store Icon in the asset catalog in '4dBookCity.app' can't be transparent nor contain an alpha channel."
 ```       
 通过右击图像->显示简介->更多信息->Alpha通道可确认是否包含透明通道        
-利用Mac自带预览App将图片导出为不含透明通道的png图片![](developer-images/export-no-alpha-icon.png)
+利用Mac自带预览App将图片导出为不含透明通道的png图片![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/export-no-alpha-icon.png)
         

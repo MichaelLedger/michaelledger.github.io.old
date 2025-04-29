@@ -169,7 +169,7 @@ viewDidDisappear()
 deinit()
 ```
 
-![](../image/developer/transaction.webp)
+![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/transaction.webp)
 
 - `viewDidLoad()`: This method is called after the view controller has loaded its view hierarchy into memory. This method is called regardless of whether the view hierarchy was loaded from a nib file or created programmatically in the `loadView()` method. You usually override this method to perform additional initialization on views that were loaded from nib files. It’s a good place to perform one-time setup tasks for your view controller, such as initializing data, setting up UI elements, or loading data from external sources. **This method is called only once during the view controller’s lifecycle.**
 

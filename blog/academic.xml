@@ -7,7 +7,7 @@
     <!--        <description>-->
     <!--            MathJax是一个JavaScript引擎，用来显示网络上的数学公式。它可以工作于所有流行的浏览器上。-->
     <!--        </description>-->
-    <!--        <cover>academic-images/math-formula.jpg</cover>-->
+    <!--        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/math-formula.jpg</cover>-->
     <!--        <markdown-content>When $a \ne 0$, there are two solutions to $ax^2 + bx + c = 0$ and they are-->
     <!--            $$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$-->
     <!--            In equation, we find the value of an interesting integral:-->
@@ -15,7 +15,7 @@
     <!--            \int_0^\infty \frac{x^3}{e^x-1}\,dx = \frac{\pi^4}{15} \label{eq:sample}-->
     <!--            \end{equation} \n-->
     <!--            $$\[\overbrace {\left( {1,1, \cdots ,1} \right)}^K\]$$-->
-    <!--            \n *Latex中希腊字母的输入法* \n ![](academic-images/LaTex_Greek_Letter.jpg)![](academic-images/LaTex_AMS_Greek_Hebrew.png)![](academic-images/LaTex_Mit.jpg)-->
+    <!--            \n *Latex中希腊字母的输入法* \n ![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/LaTex_Greek_Letter.jpg)![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/LaTex_AMS_Greek_Hebrew.png)![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/LaTex_Mit.jpg)-->
     <!--        </markdown-content>-->
     <!--    </blog>-->
 <blogs>
@@ -25,7 +25,7 @@
         <title>CAA 数学 - 随机事件与概率</title>
         <description>
         </description>
-        <cover>academic-images/caa_mathematics.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_mathematics.JPG</cover>
         
     </blog>
     <blog location="academic-single.html">
@@ -34,7 +34,7 @@
         <title>CAA 数学 - 随机变量与分布函数</title>
         <description>
         </description>
-        <cover>academic-images/caa_mathematics.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_mathematics.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>3</id>
@@ -42,7 +42,7 @@
         <title>CAA 数学 - 随机变量的数字特征</title>
         <description>
         </description>
-        <cover>academic-images/caa_mathematics.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_mathematics.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>4</id>
@@ -50,7 +50,7 @@
         <title>CAA 数学 - 大数定律与中心极限定理</title>
         <description>
         </description>
-        <cover>academic-images/caa_mathematics.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_mathematics.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>5</id>
@@ -58,7 +58,7 @@
         <title>CAA 金融数学 - 利息的基本概念</title>
         <description>
         </description>
-        <cover>academic-images/caa_financial_mathematics.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_financial_mathematics.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>6</id>
@@ -66,7 +66,7 @@
         <title>CAA 精算模型 - 生存分析的基本函数及生存模型</title>
         <description>
         </description>
-        <cover>academic-images/caa_acturial_models.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_acturial_models.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>7</id>
@@ -74,7 +74,7 @@
         <title>CAA 经济学基础 - 经济学的研究对象和研究方法</title>
         <description>
         </description>
-        <cover>academic-images/caa_economics.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_economics.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>8</id>
@@ -82,7 +82,7 @@
         <title>CAA 寿险精算 - 生存分布与生命表</title>
         <description>
         </description>
-        <cover>academic-images/caa_actural_aspects_life_insurance.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_actural_aspects_life_insurance.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>9</id>
@@ -90,7 +90,7 @@
         <title>CAA 非寿险精算 - 风险度量</title>
         <description>
         </description>
-        <cover>academic-images/caa_actuarial_aspects_nonlife_insurance.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_actuarial_aspects_nonlife_insurance.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>10</id>
@@ -98,7 +98,7 @@
         <title>CAA 会计与财务 - 会计：用于决策的信息系统</title>
         <description>
         </description>
-        <cover>academic-images/caa_accounting_finance.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_accounting_finance.JPG</cover>
     </blog>
     <blog location="academic-single.html">
         <id>11</id>
@@ -106,6 +106,6 @@
         <title>CAA 精算管理 - 精算师与精算职业</title>
         <description>
         </description>
-        <cover>academic-images/caa_actuarial_management.JPG</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/academic/caa/caa_actuarial_management.JPG</cover>
     </blog>
 </blogs>

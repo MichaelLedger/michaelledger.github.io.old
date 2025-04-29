@@ -33,5 +33,5 @@ $ sh /Users/mxr/Desktop/XDS/git_lines.sh 2018 6 1 2018 6 30
 旧版本的Excel不支持逗号分割符        
 推荐使用Mac自带的Numbers打开《2018年6月1日至2018年6月30日开发行数统计.csv》
 ```
-![](developer-images/git_lines_csv.png)
+![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/git_lines_csv.png)
         

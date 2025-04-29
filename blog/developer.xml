@@ -30,7 +30,7 @@
         <description>
             iOS代码重构 : Refactoring - 改善既有代码的设计
         </description>
-        <cover>../refactoring/1.png</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/refactoring/1.png</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -40,7 +40,7 @@
         <description>
             网址中协议和域名部分不分大小写。路径部分是否区分大小写则不一定，尽量统一使用小写。
         </description>
-        <cover>developer-images/html-java-book.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/html-java-book.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -50,7 +50,7 @@
         <description>
             使用脚本快速根据日期统计研发人员的代码行数并导出为csv文件
         </description>
-        <cover>developer-images/code.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/code.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -60,7 +60,7 @@
         <description>
             灵感、方案、审美、眼界 来源于日常储备
         </description>
-        <cover>../product-manager/cover/turned-on-smartphone.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/product-manager/turned-on-smartphone.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -70,7 +70,7 @@
         <description>
             在说一个人的软实力时有一项——沟通交流能力，有效地沟通能够化解矛盾，将复杂的事情简单化。
         </description>
-        <cover>../product-manager/cover/vexed-man.png</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/product-manager/vexed-man.png</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -80,7 +80,7 @@
         <description>
             Gitbox下载、安装、使用说明
         </description>
-        <cover>developer-images/appstore-gitbox.png</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/appstore-gitbox.png</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -90,7 +90,7 @@
         <description>
             创业者和打工者选择人生的道路不一样，人生的风景完全不同。
         </description>
-        <cover>developer-images/sunset-buildings.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/sunset-buildings.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -100,7 +100,7 @@
         <description>
             这是一篇经验帖，作者 Daniel Shenfeld 曾在 12 家创业公司工作过，这些公司覆盖金融科技、医疗、教育技术、生物技术等多个领域，所处的阶段也各有不同，从种子前（pre-seed）到收购后都有。
         </description>
-        <cover>developer-images/closeup-robot-arm.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/closeup-robot-arm.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -110,7 +110,7 @@
         <description>
             苹果的产品，有两个极致。iPhone 是消费品的极致，Mac 则是生产力工具极致。
         </description>
-        <cover>developer-images/mac-pro-2019.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/mac-pro-2019.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -120,7 +120,7 @@
         <description>
             国家缩写和各国语言缩写在配置language时常常使用缩写，留存以备后续使用方便查找。
         </description>
-        <cover>developer-images/closeup-blue-desk-globe.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/closeup-blue-desk-globe.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -130,7 +130,7 @@
         <description>
             使用脚本快速清理 Xcode 和 Git 垃圾回收机制来腾出磁盘空间,同时简单介绍 Git 正确的工作方式：git rebase
         </description>
-        <cover>developer-images/git.jpeg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/git.jpeg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -139,7 +139,7 @@
         <title>PM - 2020年最值得关注的交互设计趋势</title>
         <description>2019年已经过去一大半了，笔者从日常的产品体验中整理思考，给我们预测了2020年交互设计领域的最新趋势，结合自己的工作领域和方向，相信一定对大家有所帮助。
         </description>
-        <cover>developer-images/design_delicacy_model.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/design_delicacy_model.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -148,7 +148,7 @@
         <title>iOS - 脚本快速生成App需要的所有尺寸icon</title>
         <description>使用脚本将一张1024x1024的图片快速裁剪出App需要的所有尺寸的icon
         </description>
-        <cover>developer-images/icon_list.png</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/icon_list.png</cover>
         
     </blog>
     <blog location="developer-single.html">
@@ -157,7 +157,7 @@
         <title>iOS - 苹果私有API调用定位</title>
         <description>审核被拒2.5.1使用苹果私有API，使用命令快速定位
         </description>
-        <cover>developer-images/macbook-pro-desk.jpg</cover>
+        <cover>https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/macbook-pro-desk.jpg</cover>
         
     </blog>
     <blog location="developer-single.html">

@@ -1560,5 +1560,5 @@ I've made several improvements to fix the layout issues in portrait orientation:
 These changes ensure that the UI scales properly in portrait orientation while maintaining the right appearance in landscape mode. The layout is now responsive to different device sizes and orientations.
 
 ## Final Result (All details are almost perfect! 😍🎉🍺)
-![figma-mcp-preview1.png](../image/developer/figma-mcp-preview1.png)
-![figma-mcp-preview2.png](../image/developer/figma-mcp-preview2.png)
+![figma-mcp-preview1.png](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/figma-mcp-preview1.png)
+![figma-mcp-preview2.png](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/figma-mcp-preview2.png)

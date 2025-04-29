@@ -330,7 +330,7 @@ Visual Studio Code has no control over the behavior of third-party extensions, i
 *Tip*
 > You can drag installed plugins (`copilot`, `cline`, `continue`)  from left primary bar to secondary side bar in the way that's most productive for you. 
 
-![](../image/developer/vscode_extensions_layout.png)
+![](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/vscode_extensions_layout.png)
 
 [Custom Layout - Primary and Secondary Side Bar](https://code.visualstudio.com/docs/editor/custom-layout)
 

@@ -164,11 +164,11 @@ In the output you will see the following logs:
 ```
 Now open a chat via `^+⌘+I` shortcut. In the top left corner you will see `Select Tools...` button with a count of available tools. Click on it to see a list of available tools.
 
-![mcp-vscode-chat](../image/developer/mcp-vscode-chat.png)
+![mcp-vscode-chat](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/mcp-vscode-chat.png)
 
 That's it! Now you can use the tool in the chat. Try to ask a question about Swift version and you will see a response from the server:
 
-![mcp-vscode-result](../image/developer/mcp-vscode-result.png)
+![mcp-vscode-result](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/mcp-vscode-result.png)
 
 ### Using MCP servers in other clients
 
@@ -187,7 +187,7 @@ Here is the configuration for Cursor in `.cursor/mcp.json` :
 ```
 And here is the result:
 
-![mcp-vscode-result](../image/developer/mcp-vscode-result.png)
+![mcp-vscode-result](https://raw.githubusercontent.com/michaelledger/media/refs/heads/image/developer/code/mcp-vscode-result.png)
 
 For Claude Desktop, you can use the same configuration as for Cursor, but you need to add the server in `claude_desktop_config.json`.
 
